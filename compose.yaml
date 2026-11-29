@@ -1,0 +1,37 @@
+services:  
+  backend:
+    build: 
+      context: ./api
+      dockerfile: ./dockerfile.dev
+    container_name: monster_economy_api
+    restart: unless-stopped
+    ports:
+      - "8050:8050"
+    volumes:
+      - ./api:/var/www/html
+      - monster_economy_vendor:/var/www/html/vendor
+    env_file:
+      - ./api/.env
+    environment:
+      PORT: "8050"
+
+  postgres:
+    image: postgres:18-alpine
+    container_name: monster_economy_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: monster_economy_db
+      POSTGRES_USER: monster_economy
+      POSTGRES_PASSWORD: masterkey
+    ports:
+      - "5558:5432"
+    volumes:
+      - monster_economy_postgres_data:/var/lib/postgresql
+    healthcheck:
+        test: ["CMD-SHELL", "pg_isready -U monster_economy -d monster_economy_db"]
+        interval: 5s
+        timeout: 5s
+        retries: 10
+volumes:
+  monster_economy_vendor:
+  monster_economy_postgres_data:
