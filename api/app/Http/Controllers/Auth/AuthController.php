@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\AuthRequest;
+use App\Http\Requests\Auth\AuthUserStoreRequest;
 use App\Http\Resources\UserResource;
 use App\Services\Auth\AuthUserService;
 use Illuminate\Http\Request;
@@ -14,7 +15,7 @@ class AuthController extends Controller
         protected AuthUserService $authUserService
     ){}
 
-    public function register(AuthRequest $req)
+    public function register(AuthUserStoreRequest $req)
     {
         return apiSuccess(
             'Usuário cadastrado com sucesso!',
@@ -47,11 +48,10 @@ class AuthController extends Controller
 
     public function me(Request $req)
     {
-        $user = $req->user();
         return apiSuccess(
             'Meus dados',
             [
-                'user' => new UserResource($user),
+                'user' => new UserResource($req->user()),
             ]
         );
     }

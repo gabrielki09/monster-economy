@@ -16,12 +16,10 @@ class AuthUserService
 
     private function generateToken(User $user): string
     {
-        return $user->createToken('web')->plainTextToken;
+        return $user->createToken('api')->plainTextToken;
     }
 
-    private function findByEmail(
-        string $email
-    ): ?User
+    private function findByEmail(string $email): ?User
     {
         return $this->userRepository->findBy(
             parameters: [
@@ -47,6 +45,7 @@ class AuthUserService
 
     public function login(string $email, string $password)
     {
+        /** @var \App\Models\User $user */
         $user = $this->findByEmail($email);
 
         if (! Hash::check($password, $user->password) ) throw new AuthenticationException('E-mail ou senha incorretos.');
